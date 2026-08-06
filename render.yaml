@@ -1,0 +1,15 @@
+# Render Blueprint - Premium Session Bot (web service, free tier)
+# NOTE: Credentials are read from the bundled .env file (config.py loads it),
+# so you do NOT need to set them as separate Render env vars.
+# Render only injects PORT automatically (used by the health server).
+services:
+  - type: web
+    name: session-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      # Render sets PORT automatically; the bot's health server binds to it.
+      - key: PORT
+        sync: false
